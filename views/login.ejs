@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Call Records</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-logo">
+      <img src="/cqlogo.png" alt="CQ Simple" style="height:80px;width:auto;">
+    </div>
+    <h1 class="login-title">Welcome back</h1>
+    <p class="login-subtitle">Sign in to access your call records</p>
+
+    <% if (error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <form method="POST" action="/login">
+      <div class="form-group">
+        <label class="form-label" for="username">Username</label>
+        <input class="form-input" id="username" name="username" type="text" autocomplete="username" required autofocus>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-input" id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" style="margin-top:8px;">Sign In</button>
+    </form>
+
+    <div style="margin-top:20px;padding:14px 16px;background:rgba(0,0,0,0.04);border:1px solid rgba(0,0,0,0.08);border-radius:8px;">
+      <p style="font-size:0.72rem;color:#64748b;line-height:1.6;margin:0;text-align:left;">
+        <strong style="color:#475569;display:block;margin-bottom:4px;">⚠ Legal Disclaimer</strong>
+        The files contained in this system may have been generated without specific regard to or knowledge of applicable local, state, federal, or international laws and regulations. Users are solely responsible for ensuring that any use, distribution, or processing of these files complies with relevant laws, including those concerning privacy, data handling, intellectual property, and any other applicable regulatory requirements. CQ Simple will not be held responsible for any misuse, non-compliance, or consequences arising from the handling of these files.
+      </p>
+    </div>
+  </div>
+</div>
+<div class="footer">© 2024 CQ Simple LLC</div>
+</body>
+</html>

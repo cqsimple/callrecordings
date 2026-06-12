@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — Call Records</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="header">
+  <a href="/admin" class="header-logo">
+    <img src="/cqlogo.png" alt="CQ Simple" style="height:44px;width:auto;">
+    <span class="logo-text" style="font-size:0.8rem;color:var(--text-muted);font-weight:500;">Admin</span>
+  </a>
+  <div class="header-nav">
+    <a href="/admin/logout" class="btn btn-ghost btn-sm">Sign Out</a>
+  </div>
+</header>
+
+<div class="page-wide">
+  <div class="page-header">
+    <h1 class="page-title">Admin Panel</h1>
+    <p class="page-subtitle">Manage users, S3 configurations, and settings</p>
+  </div>
+
+  <% if (message) { %>
+    <div class="alert alert-success" style="margin-bottom:20px;"><%= message %></div>
+  <% } %>
+
+  <div class="admin-tabs">
+    <button class="admin-tab active" onclick="showTab('users', this)">Users</button>
+    <button class="admin-tab" onclick="showTab('add-user', this)">Add User</button>
+    <button class="admin-tab" onclick="showTab('settings', this)">Settings</button>
+  </div>
+
+  <!-- ── Users Tab ──────────────────────────────────────────────────────── -->
+  <div id="tab-users" class="tab-content active">
+    <% if (users.length === 0) { %>
+      <div class="empty">
+        <div class="empty-icon">👤</div>
+        <div class="empty-title">No users yet</div>
+        <div class="empty-desc">Click "Add User" to create the first account.</div>
+      </div>
+    <% } else { %>
+      <% users.forEach(function(u) { %>
+        <div class="user-card">
+          <div class="user-card-header">
+            <div>
+              <div class="user-info-name"><%= u.displayName %></div>
+              <div class="user-info-meta">@<%= u.username %></div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+              <button class="btn btn-ghost btn-sm" onclick="toggleEdit('<%= u.id %>')">✏️ Edit</button>
+              <form method="POST" action="/admin/users/<%= u.id %>/delete" style="display:inline;" onsubmit="return confirm('Delete user <%= u.username %>?')">
+                <button type="submit" class="btn btn-danger btn-sm">🗑 Delete</button>
+              </form>
+            </div>
+          </div>
+          <div class="user-details-grid">
+            <div class="user-detail-item">
+              <span class="user-detail-label">Endpoint</span>
+              <span class="user-detail-value"><%= u.s3 ? u.s3.endpoint : '—' %></span>
+            </div>
+            <div class="user-detail-item">
+              <span class="user-detail-label">Bucket</span>
+              <span class="user-detail-value"><%= u.s3 ? u.s3.bucket : '—' %></span>
+            </div>
+            <div class="user-detail-item">
+              <span class="user-detail-label">Region</span>
+              <span class="user-detail-value"><%= u.s3 ? u.s3.region : '—' %></span>
+            </div>
+            <div class="user-detail-item">
+              <span class="user-detail-label">Prefix</span>
+              <span class="user-detail-value"><%= u.s3 && u.s3.prefix ? u.s3.prefix : '(root)' %></span>
+            </div>
+            <div class="user-detail-item">
+              <span class="user-detail-label">Access Key</span>
+              <span class="user-detail-value"><%= u.s3 ? u.s3.accessKey.slice(0,8) + '…' : '—' %></span>
+            </div>
+          </div>
+
+          <!-- Edit Form -->
+          <div id="edit-<%= u.id %>" style="display:none;margin-top:16px;">
+            <div class="section-title" style="margin-top:16px;">Edit User</div>
+            <form method="POST" action="/admin/users/<%= u.id %>/edit">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">Display Name</label>
+                  <input class="form-input" name="displayName" type="text" value="<%= u.displayName %>" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">New Password <span style="font-weight:400;text-transform:none;">(leave blank to keep)</span></label>
+                  <input class="form-input" name="password" type="password" placeholder="Leave blank to keep current">
+                </div>
+                <div class="section-title full-width" style="margin-top:8px;">S3 / Vultr Storage</div>
+                <div class="form-group full-width">
+                  <label class="form-label">Endpoint URL</label>
+                  <input class="form-input" name="endpoint" type="url" value="<%= u.s3 ? u.s3.endpoint : '' %>" placeholder="https://sjc1.vultrobjects.com" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Bucket Name</label>
+                  <input class="form-input" name="bucket" type="text" value="<%= u.s3 ? u.s3.bucket : '' %>" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Region</label>
+                  <input class="form-input" name="region" type="text" value="<%= u.s3 ? u.s3.region : 'ewr1' %>">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Access Key ID</label>
+                  <input class="form-input" name="accessKey" type="text" value="<%= u.s3 ? u.s3.accessKey : '' %>" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Secret Access Key <span style="font-weight:400;text-transform:none;">(leave blank to keep)</span></label>
+                  <input class="form-input" name="secretKey" type="password" placeholder="Leave blank to keep current">
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label">Key Prefix <span style="font-weight:400;text-transform:none;">(optional subfolder)</span></label>
+                  <input class="form-input" name="prefix" type="text" value="<%= u.s3 ? u.s3.prefix : '' %>" placeholder="e.g. recordings/ or leave blank">
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:16px;">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <button type="button" class="btn btn-ghost" onclick="toggleEdit('<%= u.id %>')">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      <% }); %>
+    <% } %>
+  </div>
+
+  <!-- ── Add User Tab ────────────────────────────────────────────────────── -->
+  <div id="tab-add-user" class="tab-content">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;backdrop-filter:blur(12px);box-shadow:var(--shadow);">
+      <div class="section-title">New User Account</div>
+      <form method="POST" action="/admin/users/add">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input class="form-input" name="username" type="text" required placeholder="e.g. bowertrading">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Display Name</label>
+            <input class="form-input" name="displayName" type="text" required placeholder="e.g. Bower Trading">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input class="form-input" name="password" type="password" required>
+          </div>
+          <div></div>
+
+          <div class="section-title full-width" style="margin-top:8px;">S3 / Vultr Object Storage</div>
+          <div class="form-group full-width">
+            <label class="form-label">Endpoint URL</label>
+            <input class="form-input" name="endpoint" type="url" required placeholder="https://sjc1.vultrobjects.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Bucket Name</label>
+            <input class="form-input" name="bucket" type="text" required placeholder="my-call-recordings">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Region</label>
+            <input class="form-input" name="region" type="text" value="ewr1" placeholder="ewr1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Access Key ID</label>
+            <input class="form-input" name="accessKey" type="text" required placeholder="Vultr S3 access key">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Secret Access Key</label>
+            <input class="form-input" name="secretKey" type="password" required placeholder="Vultr S3 secret key">
+          </div>
+          <div class="form-group full-width">
+            <label class="form-label">Key Prefix <span style="font-weight:400;text-transform:none;">(optional — subfolder within bucket)</span></label>
+            <input class="form-input" name="prefix" type="text" placeholder="e.g. recordings/ or leave blank for bucket root">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top:20px;">Create User</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Settings Tab ───────────────────────────────────────────────────── -->
+  <div id="tab-settings" class="tab-content">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;backdrop-filter:blur(12px);box-shadow:var(--shadow);max-width:480px;">
+      <div class="section-title">Change Admin Password</div>
+      <form method="POST" action="/admin/password">
+        <div class="form-group">
+          <label class="form-label">New Password <span style="font-weight:400;text-transform:none;">(min 8 characters)</span></label>
+          <input class="form-input" name="newPassword" type="password" required minlength="8">
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top:8px;">Update Password</button>
+      </form>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;backdrop-filter:blur(12px);box-shadow:var(--shadow);max-width:480px;margin-top:16px;">
+      <div class="section-title">About</div>
+      <p style="font-size:0.875rem;color:var(--text-muted);line-height:1.7;">
+        Default admin credentials: <code style="background:#f3f4f6;padding:1px 5px;border-radius:4px;">admin / changeme</code><br>
+        Change the password above after first login.<br><br>
+        Config stored in: <code style="background:#f3f4f6;padding:1px 5px;border-radius:4px;">data/config.json</code><br>
+        S3-compatible with Vultr Object Storage and any AWS S3-compatible provider.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">© 2024 CQ Simple LLC</div>
+
+<script>
+function showTab(name, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.admin-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+function toggleEdit(id) {
+  const el = document.getElementById('edit-' + id);
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+// Auto-open Add User tab if redirected after adding
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get('tab') === 'add') {
+  document.querySelectorAll('.admin-tab')[1].click();
+}
+</script>
+</body>
+</html>

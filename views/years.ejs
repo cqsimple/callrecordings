@@ -1,0 +1,38 @@
+<%- include('_header', { title: 'Select Year', displayName }) %>
+
+<div class="page">
+  <nav class="breadcrumb">
+    <a href="/records">Home</a>
+  </nav>
+
+  <div class="page-header">
+    <h1 class="page-title">Call Records</h1>
+    <p class="page-subtitle">Viewing records for <strong><%= displayName %></strong></p>
+  </div>
+
+  <form class="search-bar" action="/records/search" method="GET">
+    <input class="search-input" type="text" name="q" placeholder="Search by source, destination, or direction…" value="<%= search %>">
+    <button type="submit" class="btn btn-primary">Search</button>
+  </form>
+
+  <% if (years.length === 0) { %>
+    <div class="empty">
+      <div class="empty-icon">📂</div>
+      <div class="empty-title">No records found</div>
+      <div class="empty-desc">No year folders were found in your storage bucket.</div>
+    </div>
+  <% } else { %>
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:12px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;">Select a year</p>
+    <div class="nav-grid years">
+      <% years.forEach(function(year) { %>
+        <a href="/records/<%= year %>" class="nav-card">
+          <span class="nav-card-icon">📅</span>
+          <span class="nav-card-label"><%= year %></span>
+        </a>
+      <% }); %>
+    </div>
+  <% } %>
+</div>
+
+<div class="footer">© 2024 CQ Simple LLC</div>
+</body></html>

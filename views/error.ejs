@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Error — Call Records</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div style="display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;">
+  <div style="text-align:center;max-width:480px;">
+    <div style="font-size:3rem;margin-bottom:16px;">⚠️</div>
+    <h1 style="font-size:1.4rem;font-weight:600;color:var(--text);margin-bottom:8px;">Something went wrong</h1>
+    <p style="color:var(--text-muted);margin-bottom:24px;font-size:0.9rem;"><%= message %></p>
+    <div style="display:flex;gap:8px;justify-content:center;">
+      <a href="/records" class="btn btn-primary">Go Home</a>
+      <a href="javascript:history.back()" class="btn btn-ghost">Go Back</a>
+    </div>
+  </div>
+</div>
+<div class="footer">© 2024 CQ Simple LLC</div>
+</body>
+</html>

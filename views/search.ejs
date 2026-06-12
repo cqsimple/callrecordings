@@ -1,0 +1,73 @@
+<%- include('_header', { title: 'Search Results', displayName }) %>
+
+<div class="page-wide">
+  <nav class="breadcrumb">
+    <a href="/records">Home</a>
+    <span class="breadcrumb-sep">›</span>
+    Search
+  </nav>
+
+  <div class="page-header">
+    <h1 class="page-title">Search Results</h1>
+    <p class="page-subtitle">Results for "<strong><%= query %></strong>" — <%= files.length %> match<%= files.length !== 1 ? 'es' : '' %></p>
+  </div>
+
+  <form class="search-bar" action="/records/search" method="GET">
+    <input class="search-input" type="text" name="q" value="<%= query %>" placeholder="Search by source, destination, or direction…">
+    <button type="submit" class="btn btn-primary">Search</button>
+    <a href="/records" class="btn btn-ghost">Clear</a>
+  </form>
+
+  <% if (files.length === 0) { %>
+    <div class="empty">
+      <div class="empty-icon">🔍</div>
+      <div class="empty-title">No results found</div>
+      <div class="empty-desc">Try a different search term.</div>
+    </div>
+  <% } else { %>
+    <div class="file-table-wrap">
+      <table class="file-table">
+        <thead>
+          <tr>
+            <th>Direction</th>
+            <th>Source</th>
+            <th>Destination</th>
+            <th>Date / Time</th>
+            <th>Recording</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% files.forEach(function(f) { %>
+            <% const p = f.parsed; %>
+            <tr>
+              <td>
+                <span class="badge badge-<%= p.direction === 'in' ? 'in' : p.direction === 'out' ? 'out' : 'unknown' %>">
+                  <%= p.direction === 'in' ? '↓ In' : p.direction === 'out' ? '↑ Out' : p.direction %>
+                </span>
+              </td>
+              <td class="phone-num"><%= p.source %></td>
+              <td class="phone-num"><%= p.destination %></td>
+              <td style="white-space:nowrap;font-size:0.82rem;color:var(--text-muted)">
+                <%= p.date %> <%= p.time ? p.time.slice(0,5) : '' %>
+              </td>
+              <td>
+                <div class="audio-player-wrap">
+                  <audio controls preload="none">
+                    <source src="/stream?key=<%= encodeURIComponent(f.key) %>" type="audio/wav">
+                  </audio>
+                </div>
+              </td>
+              <td>
+                <a href="/download?key=<%= encodeURIComponent(f.key) %>" class="btn btn-ghost btn-sm" download>⬇ Download</a>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</div>
+
+<div class="footer">© 2024 CQ Simple LLC</div>
+</body></html>

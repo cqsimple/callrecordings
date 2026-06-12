@@ -1,0 +1,37 @@
+<%- include('_header', { title: `Select Day ${month}/${year}`, displayName }) %>
+
+<div class="page">
+  <nav class="breadcrumb">
+    <a href="/records">Home</a>
+    <span class="breadcrumb-sep">›</span>
+    <a href="/records/<%= year %>"><%= year %></a>
+    <span class="breadcrumb-sep">›</span>
+    <a href="/records/<%= year %>/<%= month %>"><%= month %></a>
+  </nav>
+
+  <div class="page-header">
+    <h1 class="page-title"><%= month %> / <%= year %></h1>
+    <p class="page-subtitle">Select a day to view recordings</p>
+  </div>
+
+  <% if (days.length === 0) { %>
+    <div class="empty">
+      <div class="empty-icon">📁</div>
+      <div class="empty-title">No days found</div>
+      <div class="empty-desc">No daily folders found for this month.</div>
+    </div>
+  <% } else { %>
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:12px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;">Select a day</p>
+    <div class="nav-grid">
+      <% days.forEach(function(d) { %>
+        <a href="/records/<%= year %>/<%= month %>/<%= d %>" class="nav-card">
+          <span class="nav-card-icon">📞</span>
+          <span class="nav-card-label"><%= d %></span>
+        </a>
+      <% }); %>
+    </div>
+  <% } %>
+</div>
+
+<div class="footer">© 2024 CQ Simple LLC</div>
+</body></html>

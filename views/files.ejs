@@ -1,0 +1,74 @@
+<%- include('_header', { title: `Calls ${month}/${day}/${year}`, displayName }) %>
+
+<div class="page-wide">
+  <nav class="breadcrumb">
+    <a href="/records">Home</a>
+    <span class="breadcrumb-sep">›</span>
+    <a href="/records/<%= year %>"><%= year %></a>
+    <span class="breadcrumb-sep">›</span>
+    <a href="/records/<%= year %>/<%= month %>"><%= month %></a>
+    <span class="breadcrumb-sep">›</span>
+    <a href="/records/<%= year %>/<%= month %>/<%= day %>"><%= day %></a>
+  </nav>
+
+  <div class="page-header">
+    <h1 class="page-title">Calls for <%= month %> / <%= day %> / <%= year %></h1>
+    <p class="page-subtitle"><%= files.length %> recording<%= files.length !== 1 ? 's' : '' %> — <strong><%= displayName %></strong></p>
+  </div>
+
+  <% if (files.length === 0) { %>
+    <div class="empty">
+      <div class="empty-icon">🎙️</div>
+      <div class="empty-title">No recordings</div>
+      <div class="empty-desc">No .wav files found for this date.</div>
+    </div>
+  <% } else { %>
+    <div class="file-table-wrap">
+      <table class="file-table">
+        <thead>
+          <tr>
+            <th>Direction</th>
+            <th>Source</th>
+            <th>Destination</th>
+            <th>Time</th>
+            <th>Recording</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% files.forEach(function(f) { %>
+            <% const p = f.parsed; %>
+            <tr>
+              <td>
+                <span class="badge badge-<%= p.direction === 'in' ? 'in' : p.direction === 'out' ? 'out' : 'unknown' %>">
+                  <%= p.direction === 'in' ? '↓ In' : p.direction === 'out' ? '↑ Out' : p.direction %>
+                </span>
+              </td>
+              <td class="phone-num"><%= p.source %></td>
+              <td class="phone-num"><%= p.destination %></td>
+              <td style="white-space:nowrap;font-size:0.82rem;color:var(--text-muted)">
+                <% if (p.time) { %><%= p.time.slice(0,5) %><% } else { %>—<% } %>
+              </td>
+              <td>
+                <div class="audio-player-wrap">
+                  <audio controls preload="none">
+                    <source src="/stream?key=<%= encodeURIComponent(f.key) %>" type="audio/wav">
+                    Your browser does not support the audio element.
+                  </audio>
+                </div>
+              </td>
+              <td style="white-space:nowrap;">
+                <a href="/download?key=<%= encodeURIComponent(f.key) %>" class="btn btn-ghost btn-sm" download>
+                  ⬇ Download
+                </a>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</div>
+
+<div class="footer">© 2024 CQ Simple LLC</div>
+</body></html>

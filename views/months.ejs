@@ -1,0 +1,40 @@
+<%
+const monthNames = ['','January','February','March','April','May','June','July','August','September','October','November','December'];
+%>
+<%- include('_header', { title: 'Select Month ' + year, displayName }) %>
+
+<div class="page">
+  <nav class="breadcrumb">
+    <a href="/records">Home</a>
+    <span class="breadcrumb-sep">›</span>
+    <a href="/records/<%= year %>"><%= year %></a>
+  </nav>
+
+  <div class="page-header">
+    <h1 class="page-title"><%= year %></h1>
+    <p class="page-subtitle">Select a month to browse recordings</p>
+  </div>
+
+  <% if (months.length === 0) { %>
+    <div class="empty">
+      <div class="empty-icon">📁</div>
+      <div class="empty-title">No months found</div>
+      <div class="empty-desc">No monthly folders found for <%= year %>.</div>
+    </div>
+  <% } else { %>
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:12px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;">Select a month</p>
+    <div class="nav-grid months">
+      <% months.forEach(function(m) { %>
+        <% const mNum = parseInt(m, 10); %>
+        <a href="/records/<%= year %>/<%= m %>" class="nav-card">
+          <span class="nav-card-icon">🗓️</span>
+          <span class="nav-card-label"><%= m %></span>
+          <span class="nav-card-sublabel"><%= monthNames[mNum] || '' %></span>
+        </a>
+      <% }); %>
+    </div>
+  <% } %>
+</div>
+
+<div class="footer">© 2024 CQ Simple LLC</div>
+</body></html>

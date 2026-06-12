@@ -1,0 +1,132 @@
+{
+  "adminUsername": "admin",
+  "adminPassword": "$2a$10$pUFtOlWyQBsOdDCaIzx6wOFyqkrzUF08xb9IK9F5/7yovkjon7K0m",
+  "users": [
+    {
+      "id": "5ab202a0-37e6-44bb-8023-c590c415dadb",
+      "username": "Ben",
+      "password": "$2a$10$G5jY1TRa4NiTsxwbyYaxOut03r/ZVFcW15vM8U3.Acvggg3DjpefC",
+      "displayName": "Bower Trading",
+      "s3": {
+        "endpoint": "https://ewr1.vultrobjects.com",
+        "bucket": "calls",
+        "accessKey": "YNY8I90CUYGXMT4V7SMM",
+        "secretKey": "Gl6sU2wljYD4SM0nKCBCK9KXHeU5QArAmP3B3ImK",
+        "region": "ewr1",
+        "prefix": ""
+      }
+    },
+    {
+      "id": "5ade8808-d0a7-493a-ac47-d2c15285bb91",
+      "username": "TerraP",
+      "password": "$2a$10$bp70Yuo33.EyxQZxJ2FCvO1vuM9Gsyk1rvBQzsjlXy7vDGqt.ZZMm",
+      "displayName": "Badlands ORV",
+      "s3": {
+        "endpoint": "https://ewr1.vultrobjects.com",
+        "bucket": "callrecordings",
+        "accessKey": "P0IT6OCQ7KR5A61GRF0J",
+        "secretKey": "NGo4wAQUFM1GCcTPBlEiLa7f3vM1v7r60zfJvBRr",
+        "region": "ewr1",
+        "prefix": ""
+      }
+    },
+    {
+      "id": "c42c9f2c-bef4-47ee-b281-c4fa89d88c72",
+      "username": "SaigeK",
+      "password": "$2a$10$zkLxBT4GFrfuK1SCE5ZZ7OV2SI8N/P/eqhNYUFc02fGqo/wpRzH42",
+      "displayName": "Badlands ORV",
+      "s3": {
+        "endpoint": "https://ewr1.vultrobjects.com",
+        "bucket": "callrecordings",
+        "accessKey": "P0IT6OCQ7KR5A61GRF0J",
+        "secretKey": "NGo4wAQUFM1GCcTPBlEiLa7f3vM1v7r60zfJvBRr",
+        "region": "ewr1",
+        "prefix": ""
+      }
+    },
+    {
+      "id": "62dbb045-473c-4cb8-8c72-8565595221f2",
+      "username": "KendalK",
+      "password": "$2a$10$2UJZ04c9mj3DLP9zezGVp.Pi.qqp6f6qMmB9B9xyL3HKjdbNF9TP.",
+      "displayName": "Badlands ORV",
+      "s3": {
+        "endpoint": "https://ewr1.vultrobjects.com",
+        "bucket": "callrecordings",
+        "accessKey": "P0IT6OCQ7KR5A61GRF0J",
+        "secretKey": "NGo4wAQUFM1GCcTPBlEiLa7f3vM1v7r60zfJvBRr",
+        "region": "ewr1",
+        "prefix": ""
+      }
+    },
+    {
+      "id": "677dff0d-4d0c-48f3-834c-083fe4a99603",
+      "username": "JackieG",
+      "password": "$2a$10$blCPTcIUhQbXc7WeZLBWoub3ubEe9DVRXS7GEI8GlXH36OmQ8DH0G",
+      "displayName": "Badlands ORV",
+      "s3": {
+        "endpoint": "https://ewr1.vultrobjects.com",
+        "bucket": "callrecordings",
+        "accessKey": "P0IT6OCQ7KR5A61GRF0J",
+        "secretKey": "NGo4wAQUFM1GCcTPBlEiLa7f3vM1v7r60zfJvBRr",
+        "region": "ewr1",
+        "prefix": ""
+      }
+    },
+    {
+      "id": "a09ffe01-78a5-4772-a4b1-9d7c47476e21",
+      "username": "BobM",
+      "password": "$2a$10$bYp5thGAP8KGG7o99J.sje7sligyF1ioSMzzKWHRk1sda4CZGxgu6",
+      "displayName": "Badlands ORV",
+      "s3": {
+        "endpoint": "https://ewr1.vultrobjects.com",
+        "bucket": "callrecordings",
+        "accessKey": "P0IT6OCQ7KR5A61GRF0J",
+        "secretKey": "NGo4wAQUFM1GCcTPBlEiLa7f3vM1v7r60zfJvBRr",
+        "region": "ewr1",
+        "prefix": ""
+      }
+    },
+    {
+      "id": "c1d69cf3-cff2-4801-aacd-729e0153622d",
+      "username": "DaveC",
+      "password": "$2a$10$PoKtUkPIQAUAAt5MfjGvYO6hfPsrI37HjyE70.cUgKHfSnSequWGW",
+      "displayName": "Badlands ORV",
+      "s3": {
+        "endpoint": "https://ewr1.vultrobjects.com",
+        "bucket": "callrecordings",
+        "accessKey": "P0IT6OCQ7KR5A61GRF0J",
+        "secretKey": "NGo4wAQUFM1GCcTPBlEiLa7f3vM1v7r60zfJvBRr",
+        "region": "ewr1",
+        "prefix": ""
+      }
+    },
+    {
+      "id": "0a8b12cd-d390-448d-8eae-1cb46b6745e5",
+      "username": "AltheneaM",
+      "password": "$2a$10$W2NdqdvjwcqbvRu9O9YDPOdAa.FnW7e8iE58lQO7DP8ZOfMpxvN0.",
+      "displayName": "Badlands ORV",
+      "s3": {
+        "endpoint": "https://ewr1.vultrobjects.com",
+        "bucket": "callrecordings",
+        "accessKey": "P0IT6OCQ7KR5A61GRF0J",
+        "secretKey": "NGo4wAQUFM1GCcTPBlEiLa7f3vM1v7r60zfJvBRr",
+        "region": "ewr1",
+        "prefix": ""
+      }
+    },
+    {
+      "id": "26643852-a5bd-4295-bc88-6b189ac979c2",
+      "username": "VickeeV",
+      "password": "$2a$10$SXNXzOYKd6dyLmizDdIKKO9A9Ml/xOaXjJnmCRnqzCCF20Sa.jrm.",
+      "displayName": "Badlands ORV",
+      "s3": {
+        "endpoint": "https://ewr1.vultrobjects.com",
+        "bucket": "callrecordings",
+        "accessKey": "P0IT6OCQ7KR5A61GRF0J",
+        "secretKey": "NGo4wAQUFM1GCcTPBlEiLa7f3vM1v7r60zfJvBRr",
+        "region": "ewr1",
+        "prefix": ""
+      }
+    }
+  ]
+}
